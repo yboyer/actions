@@ -98,6 +98,8 @@ jobs:
 
 The `secrets` input uses the same `id=value` format as [`docker/build-push-action`](https://github.com/docker/build-push-action). The Dockerfile can consume the above secret with `RUN --mount=type=secret,id=token ...`.
 
+Set `platforms: linux/amd64,linux/arm64` under `with` to publish both architectures under each tag. Omit `platforms` to build for the builder's default platform.
+
 Docker tags are derived from the checked-out Git ref. Check out the release tag before invoking this action, including for manually orchestrated releases.
 
 ### Semantic release

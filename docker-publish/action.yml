@@ -8,6 +8,9 @@ inputs:
   dockerfile:
     description: Path to the Dockerfile.
     required: true
+  platforms:
+    description: Target platforms as a comma-separated list. Defaults to the builder platform when omitted.
+    required: false
   secrets:
     description: BuildKit secrets, one id=value entry per line.
     required: false
@@ -47,6 +50,7 @@ runs:
       with:
         context: .
         file: ${{ inputs.dockerfile }}
+        platforms: ${{ inputs.platforms }}
         push: true
         tags: ${{ steps.meta.outputs.tags }}
         secrets: ${{ inputs.secrets }}
