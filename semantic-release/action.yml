@@ -14,21 +14,23 @@ outputs:
 runs:
   using: composite
   steps:
-    - name: Install release tools
-      shell: bash
-      env:
-        EXTRA_PACKAGE: ${{ inputs.extra-package }}
-      run: npm install --no-save --min-release-age=0 semantic-release@26.0.1 @yboyer/semantic-release-config@1.0.0 ${EXTRA_PACKAGE:+"$EXTRA_PACKAGE"}
     - id: release
       name: Run semantic-release
       shell: bash
+      env:
+        EXTRA_PACKAGE: ${{ inputs.extra-package }}
       run: |
         export LC_ALL=C
-        tags_before=$(mktemp)
-        trap 'rm -f "$tags_before"' EXIT
-        git tag --list | sort > "$tags_before"
-        npx --no-install semantic-release
-        tag=$(comm -13 "$tags_before" <(git tag --list | sort))
+        release_tools=$(mktemp -d)
+        trap 'rm -rf "$release_tools"' EXIT
+        npm install --prefix "$release_tools" --no-save --min-release-age=0 \
+          semantic-release@26.0.1 @yboyer/semantic-release-config@1.0.0 ${EXTRA_PACKAGE:+"$EXTRA_PACKAGE"}
+
+        git tag --list | sort > "$release_tools/tags-before"
+        cp "$GITHUB_ACTION_PATH/resolve-release-tools.mjs" "$release_tools/"
+        node --import "$release_tools/resolve-release-tools.mjs" \
+          "$release_tools/node_modules/semantic-release/bin/semantic-release.js"
+        tag=$(comm -13 "$release_tools/tags-before" <(git tag --list | sort))
         if [[ "$tag" == *$'\n'* ]]; then
           echo "Expected at most one new release tag." >&2
           exit 1
