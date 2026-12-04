@@ -72,6 +72,9 @@ The [`docker-publish`](docker-publish/action.yml) composite action builds, tags,
 
 The job grants `contents: read` so `actions/checkout` can fetch the source, and `packages: write` so `GITHUB_TOKEN` can publish the image to GHCR.
 
+Set `cache: 'true'` to read and export the GitHub Actions build cache. Set
+`cache-export: 'false'` with `cache: 'true'` to read existing cache entries.
+
 For GHCR uploads, add the optional authentication step before `docker-publish`, as shown below.
 
 ```yaml
