@@ -21,6 +21,10 @@ inputs:
     description: Enable GitHub Actions build cache (true or false).
     required: false
     default: "false"
+  cache-export:
+    description: Export the GitHub Actions build cache when cache is enabled (true or false).
+    required: false
+    default: "true"
 
 runs:
   using: composite
@@ -56,4 +60,4 @@ runs:
         secrets: ${{ inputs.secrets }}
         build-args: ${{ inputs.build-args }}
         cache-from: ${{ inputs.cache == 'true' && 'type=gha' || '' }}
-        cache-to: ${{ inputs.cache == 'true' && 'type=gha,mode=max' || '' }}
+        cache-to: ${{ inputs.cache == 'true' && inputs.cache-export == 'true' && 'type=gha,mode=max' || '' }}
