@@ -41,7 +41,7 @@ jobs:
       issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: yboyer/actions/trivy-scan@7e542c95d3d056d5baa1340ce8f7a71481187333 # v1.8.0
+      - uses: yboyer/actions/trivy-scan@f4c94b59b926a3d9a3ecf90be642ec0721bd005b # v1.9.1
 ```
 
 ### Report failed vulnerability check
@@ -56,10 +56,10 @@ jobs:
       issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: yboyer/actions/trivy-scan@7e542c95d3d056d5baa1340ce8f7a71481187333 # v1.8.0
+      - uses: yboyer/actions/trivy-scan@f4c94b59b926a3d9a3ecf90be642ec0721bd005b # v1.9.1
       - name: Report failed vulnerability check
         if: ${{ failure() && github.event_name == 'schedule' }}
-        uses: yboyer/actions/report-failure@7e542c95d3d056d5baa1340ce8f7a71481187333 # v1.8.0
+        uses: yboyer/actions/report-failure@f4c94b59b926a3d9a3ecf90be642ec0721bd005b # v1.9.1
 ```
 
 The caller job needs `issues: write`; repository workflow permissions must also allow the `GITHUB_TOKEN` to create and edit issues.
@@ -91,7 +91,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: yboyer/actions/docker-publish@7e542c95d3d056d5baa1340ce8f7a71481187333 # v1.8.0
+      - uses: yboyer/actions/docker-publish@f4c94b59b926a3d9a3ecf90be642ec0721bd005b # v1.9.1
         with:
           image: ghcr.io/yboyer/example/api
           dockerfile: ./.docker/Dockerfile.api
@@ -169,7 +169,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: yboyer/actions/npm-bump-version@7e542c95d3d056d5baa1340ce8f7a71481187333 # v1.8.0
+      - uses: yboyer/actions/npm-bump-version@f4c94b59b926a3d9a3ecf90be642ec0721bd005b # v1.9.1
         with:
           release-type: ${{ inputs.release_type }}
 ```
@@ -208,7 +208,7 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - id: overrides
-        uses: yboyer/actions/clean-npm-overrides@7e542c95d3d056d5baa1340ce8f7a71481187333 # v1.8.0
+        uses: yboyer/actions/clean-npm-overrides@f4c94b59b926a3d9a3ecf90be642ec0721bd005b # v1.9.1
       - name: Create pull request
         if: steps.overrides.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
@@ -257,7 +257,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: bump
-        uses: yboyer/actions/npm-bump-version@7e542c95d3d056d5baa1340ce8f7a71481187333 # v1.8.0
+        uses: yboyer/actions/npm-bump-version@f4c94b59b926a3d9a3ecf90be642ec0721bd005b # v1.9.1
         with:
           release-type: ${{ inputs.release_type }}
 
