@@ -211,7 +211,7 @@ jobs:
         uses: yboyer/actions/clean-npm-overrides@f4c94b59b926a3d9a3ecf90be642ec0721bd005b # v1.9.1
       - name: Create pull request
         if: steps.overrides.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           branch: chore/remove-npm-overrides
           delete-branch: true
